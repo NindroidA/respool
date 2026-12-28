@@ -12,8 +12,9 @@ COPY . .
 RUN bunx prisma generate
 RUN bun run build
 
-# Prune to production-only dependencies for smaller image
-FROM base AS prod-deps
+# Prune to production-only dependencies for smaller image.
+# Alpine, like the runner: image optimization needs the musl build of sharp.
+FROM oven/bun:1-alpine AS prod-deps
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production
