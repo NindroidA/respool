@@ -2,6 +2,16 @@
 
 All notable changes to Respool are documented here.
 
+## [1.2.5] — 2026-12-27
+
+### Security
+- `better-auth` 1.7.32 (1 critical, 3 high and 3 low advisories)
+
+### Fixed
+- Two-factor login. Since the `better-auth` 1.6.22 update in September, turning two-factor on or signing in with it failed because the `TwoFactor` table lacked three columns. The new migration adds them
+
+---
+
 ## [1.2.4] — 2026-12-27
 
 ### Security
