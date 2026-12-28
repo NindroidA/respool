@@ -7,8 +7,11 @@ All notable changes to Respool are documented here.
 ### Security
 - `better-auth` 1.7.32 (1 critical, 3 high and 3 low advisories)
 
+### Added
+- Two-factor limits, from `better-auth`: 5 wrong codes end the sign-in attempt, and 10 in a row lock two-factor sign-in for 15 minutes. The code page now sends you back to sign in when an attempt ends
+
 ### Fixed
-- Two-factor login. Since the `better-auth` 1.6.22 update in September, turning two-factor on or signing in with it failed because the `TwoFactor` table lacked three columns. The new migration adds them
+- Two-factor login on 1.2.3, where turning it on or signing in with it failed because the `TwoFactor` table lacked three columns that `better-auth` 1.6.22 needs. The new migration adds them
 
 ---
 
