@@ -86,10 +86,12 @@ function TwoFactorEnable() {
         return;
       }
 
-      if (data) {
+      if (data?.method === "totp") {
         setTotpUri(data.totpURI);
         setBackupCodes(data.backupCodes);
         setStep("qr");
+      } else {
+        toast.error("Failed to enable 2FA");
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to enable 2FA");

@@ -368,11 +368,14 @@ model UserSettings {
 }
 
 model TwoFactor {
-  id          String @id
-  secret      String
-  backupCodes String
-  userId      String
-  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                      String    @id
+  secret                  String
+  backupCodes             String
+  verified                Boolean   @default(true)
+  failedVerificationCount Int       @default(0)
+  lockedUntil             DateTime?
+  userId                  String
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model FilamentColor {
@@ -489,6 +492,8 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 ### Reverse Proxy
 Designed to sit behind nginx reverse proxy on Prizmo, with Cloudflare DNS and TLS terminated externally.
+
+nginx must set `X-Real-IP` to the visitor's address with `proxy_set_header X-Real-IP $remote_addr;`. Behind Cloudflare it also needs `real_ip_header CF-Connecting-IP;` and one `set_real_ip_from` line for each Cloudflare range. `better-auth` counts sign-in attempts per `X-Real-IP` (per /64 network for IPv6). Without that header, all visitors share one limit.
 
 ---
 
