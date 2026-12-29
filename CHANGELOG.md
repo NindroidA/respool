@@ -2,6 +2,15 @@
 
 All notable changes to Respool are documented here.
 
+## [1.2.8] — 2026-12-29
+
+### Fixed
+- Scanning a label's QR code opens the spool. The page it points to, `/s/{shortId}`, never existed. Labels already printed with the right address work too
+- Scanning a label while signed out opens the spool after you sign in
+- QR codes on labels are drawn sharper. On the Minimal label the squares were uneven, and some readers couldn't read it
+
+---
+
 ## [1.2.7] — 2026-12-29
 
 ### Security

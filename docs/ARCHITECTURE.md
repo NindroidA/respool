@@ -185,6 +185,8 @@ export const config = {
 }
 ```
 
+When someone scans a label while signed out, the proxy keeps the label's short id in a cookie for 10 minutes. Every way of signing in ends on `/dashboard`, where the proxy continues to `/s/{shortId}` and clears the cookie.
+
 ---
 
 ## Database Schema (Prisma)
