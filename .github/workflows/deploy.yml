@@ -1,8 +1,7 @@
 name: Deploy to Production
 
 on:
-  push:
-    branches: [main]
+  # Manual only: this repo has no self-hosted runner, so a deploy on every push would wait 24 hours and cancel
   workflow_dispatch:
 
 concurrency:

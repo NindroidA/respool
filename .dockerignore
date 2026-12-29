@@ -1,0 +1,24 @@
+# Secrets: docker-compose passes these to the running container instead
+**/.env
+**/.env.*
+!.env.example
+**/*.pem
+private/
+
+# Installed or built inside the image
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+
+# Not needed in the image
+.git/
+.github/
+.claude/
+.superpowers/
+.worktrees/
+.plans/
+docs/
+pgdata/

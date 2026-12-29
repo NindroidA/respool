@@ -1,6 +1,10 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      args:
+        # Built into the pages, so it is set at build time. Changing it needs a new build.
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-${BETTER_AUTH_URL}}
     container_name: respool-app
     ports:
       - "127.0.0.1:3847:3847"

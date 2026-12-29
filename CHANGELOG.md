@@ -2,6 +2,18 @@
 
 All notable changes to Respool are documented here.
 
+## [1.2.7] — 2026-12-29
+
+### Security
+- Audit log entries can only be written by the server's own code, and they record the visitor's address from `X-Real-IP`
+- Docker images no longer contain the `.env` file. Images built before this version do, so don't share or push them
+
+### Changed
+- "Deploy to Production" only runs when started by hand. Merging to `main` no longer queues it
+- docker-compose passes `NEXT_PUBLIC_APP_URL` to the build, or `BETTER_AUTH_URL` when it is empty. An empty value left the site's address out of the labels
+
+---
+
 ## [1.2.5] — 2026-12-27
 
 ### Security
