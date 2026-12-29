@@ -11,6 +11,9 @@ export const auth = betterAuth({
   baseURL: BETTER_AUTH_URL,
   trustedOrigins: [BETTER_AUTH_URL],
   emailAndPassword: { enabled: true },
+  // nginx overwrites X-Real-IP with the visitor's address. X-Forwarded-For holds several
+  // addresses behind Cloudflare, and better-auth then puts all visitors in one sign-in limit.
+  advanced: { ipAddress: { ipAddressHeaders: ["x-real-ip"] } },
   socialProviders: {
     github: {
       clientId: process.env.GITHUB_CLIENT_ID!,
