@@ -35,7 +35,8 @@ Features:
 **QR Codes:**
 - Generate a QR code per spool. It points to `/s/{shortId}`, which opens the spool's detail page. Printed labels depend on this path, so don't change it
 - Short IDs for compact QR codes (8 characters)
-- Printable QR sheet for labeling physical spools
+- Print labels on Avery sheets as a PDF made in the browser: 1" x 2-5/8" (5160), 2" x 2-5/8" (6572) and 2" x 4" (5163). Can start partway down a used sheet, and shift everything to match the printer. Fields that don't fit are left out, and characters outside the PDF font print as "?". Sheet measurements are in `src/lib/label-sheets.ts`
+- Download labels as images, in four templates
 - QR scan opens spool detail page directly, or after sign-in when signed out
 
 ---

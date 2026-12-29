@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
+import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -13,8 +14,11 @@ import {
   DEFAULT_LABEL_FIELDS,
   TEMPLATE_SIZES,
 } from "./label-types";
-import { Download, FileImage, Printer, Archive } from "lucide-react";
+import { FileImage, Archive } from "lucide-react";
 import { toast } from "sonner";
+
+// Starts from settings saved in the browser, so the server can't render it
+const SheetPrinter = dynamic(() => import("./sheet-printer"), { ssr: false });
 
 interface LabelGeneratorProps {
   spools: LabelSpool[];
@@ -123,10 +127,6 @@ export function LabelGenerator({ spools, baseUrl }: LabelGeneratorProps) {
     toast.success(`${selectedSpools.length} labels downloaded as ZIP`);
   };
 
-  const printLabels = () => {
-    window.print();
-  };
-
   return (
     <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
       {/* Sidebar Controls */}
@@ -177,7 +177,7 @@ export function LabelGenerator({ spools, baseUrl }: LabelGeneratorProps) {
         {/* Template */}
         <div className="rounded-xl border border-border bg-card p-4">
           <p className="mb-3 text-2xs font-bold uppercase tracking-widest text-(--text-faint)">
-            Template
+            Image Template
           </p>
           <StyledSelect
             name="template"
@@ -244,44 +244,35 @@ export function LabelGenerator({ spools, baseUrl }: LabelGeneratorProps) {
               Download All ({selectedSpools.length}) as ZIP
             </Button>
           )}
-          {selectedSpools.length > 0 && (
-            <Button
-              onClick={printLabels}
-              variant="outline"
-              className="w-full gap-2"
-            >
-              <Printer className="h-4 w-4" />
-              Print Labels
-            </Button>
-          )}
         </div>
       </div>
 
-      {/* Preview Area */}
-      <div className="rounded-xl border border-border bg-card p-6">
-        <p className="mb-4 text-2xs font-bold uppercase tracking-widest text-(--text-faint)">
-          Live Preview
-        </p>
-        {selectedSpools.length === 0 ? (
-          <div className="flex h-48 items-center justify-center text-sm text-(--text-muted)">
-            Select at least one spool to preview labels
-          </div>
-        ) : (
-          <div
-            ref={previewRef}
-            className="flex flex-wrap gap-4 print:gap-2 print:p-0"
-          >
-            {selectedSpools.map((spool) => (
-              <LabelRenderer
-                key={spool.id}
-                spool={spool}
-                template={template}
-                fields={fields}
-                baseUrl={baseUrl}
-              />
-            ))}
-          </div>
-        )}
+      <div className="min-w-0 space-y-6">
+        <SheetPrinter spools={selectedSpools} fields={fields} baseUrl={baseUrl} />
+
+        {/* Preview Area */}
+        <div className="rounded-xl border border-border bg-card p-6">
+          <p className="mb-4 text-2xs font-bold uppercase tracking-widest text-(--text-faint)">
+            Image Preview
+          </p>
+          {selectedSpools.length === 0 ? (
+            <div className="flex h-48 items-center justify-center text-sm text-(--text-muted)">
+              Select at least one spool to preview labels
+            </div>
+          ) : (
+            <div ref={previewRef} className="flex flex-wrap gap-4">
+              {selectedSpools.map((spool) => (
+                <LabelRenderer
+                  key={spool.id}
+                  spool={spool}
+                  template={template}
+                  fields={fields}
+                  baseUrl={baseUrl}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
