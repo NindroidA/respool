@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect, vi } from "vitest";
 
 // Mock prisma before importing audit
@@ -13,7 +14,8 @@ vi.mock("./prisma", () => ({
 vi.mock("next/headers", () => ({
   headers: vi.fn().mockResolvedValue(
     new Map([
-      ["x-forwarded-for", "127.0.0.1"],
+      ["x-forwarded-for", "192.0.2.1, 203.0.113.9"],
+      ["x-real-ip", "203.0.113.9"],
       ["user-agent", "test-agent"],
     ]),
   ),
@@ -48,6 +50,23 @@ describe("audit", () => {
         }),
       }),
     );
+  });
+
+  it("records the address from X-Real-IP", async () => {
+    await audit({ action: "spool.create", category: "spool" });
+
+    await new Promise((r) => queueMicrotask(() => r(undefined)));
+
+    expect(prisma.auditLog.create).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ ipAddress: "203.0.113.9" }),
+      }),
+    );
+  });
+
+  it("is not a server action", () => {
+    const source = readFileSync(new URL("./audit.ts", import.meta.url), "utf8");
+    expect(source).not.toMatch(/^\s*["']use server["']/m);
   });
 
   it("defaults severity to info when not specified", async () => {

@@ -1,5 +1,4 @@
-"use server";
-
+// Server-only helper, not a server action.
 import { prisma } from "./prisma";
 import { headers } from "next/headers";
 import type { Prisma } from "@prisma/client";
@@ -30,7 +29,7 @@ export async function audit(entry: AuditEntry) {
 
   try {
     const hdrs = await headers();
-    ip = hdrs.get("x-forwarded-for") ?? hdrs.get("x-real-ip") ?? null;
+    ip = hdrs.get("x-real-ip") ?? hdrs.get("x-forwarded-for") ?? null;
     ua = hdrs.get("user-agent") ?? null;
   } catch {
     // headers() not available outside request context

@@ -400,7 +400,10 @@ model FilamentColor {
 ```yaml
 services:
   app:
-    build: .
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-${BETTER_AUTH_URL}}
     ports:
       - "3000:3000"
     env_file: .env
@@ -448,6 +451,8 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+ARG NEXT_PUBLIC_APP_URL
+ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
 RUN bunx prisma generate
 RUN bun run build
 
@@ -488,6 +493,33 @@ GOOGLE_CLIENT_SECRET=
 
 # App
 NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+`.dockerignore` keeps `.env` out of the image. docker-compose passes its values to the running container. Only `NEXT_PUBLIC_APP_URL` is needed at build time, because it is built into the pages.
+
+### Updating a running copy
+Merging to `main` deploys nothing. Work on the server, in the folder with `.env`, with Docker Compose v2 or newer. Version 1.29 stops the app and then fails. Back up the database first when the update has a migration.
+
+Save the running image once, before the first try. Running this again after an update replaces the saved image:
+```bash
+docker tag respool-app:latest respool-app:previous
+```
+
+Update:
+```bash
+git pull --ff-only && \
+docker-compose -p respool build --pull && \
+docker-compose -p respool up -d && \
+docker-compose -p respool exec -T -u root app node node_modules/prisma/build/index.js migrate deploy && \
+docker-compose -p respool exec -T app node prisma/seed.cjs && \
+curl -fsS http://127.0.0.1:3847/api/health
+```
+The build prints "You are using the default secret" a few times. That is expected, because only the running container gets the real one. Afterwards, sign in to check the app: the health check doesn't use the database.
+
+Undo:
+```bash
+docker tag respool-app:previous respool-app:latest && \
+docker-compose -p respool up -d --no-build
 ```
 
 ### Reverse Proxy

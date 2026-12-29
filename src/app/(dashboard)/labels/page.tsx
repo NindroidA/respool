@@ -5,8 +5,8 @@ export default async function LabelsPage() {
   const spools = await getLabelSpools();
 
   const baseUrl =
-    process.env.NEXT_PUBLIC_APP_URL ??
-    process.env.VERCEL_URL ??
+    process.env.NEXT_PUBLIC_APP_URL ||
+    process.env.VERCEL_URL ||
     "https://respool.nindroidsystems.com";
 
   return (
