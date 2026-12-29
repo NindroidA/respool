@@ -2,6 +2,16 @@
 
 All notable changes to Respool are documented here.
 
+## [1.3.0] — 2026-12-29
+
+### Added
+- Print labels on Avery sheets, from the Labels page. It makes a PDF for 1" x 2-5/8" (5160, 8160 or the removable 6460), 2" x 2-5/8" (6572) or 2" x 4" (5163) labels. It can start partway down a used sheet, and a test page helps line up the printer
+
+### Removed
+- The "Print Labels" button, which printed the whole page, with labels at 1.5 times their stated size
+
+---
+
 ## [1.2.8] — 2026-12-29
 
 ### Fixed

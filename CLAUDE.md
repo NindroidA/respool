@@ -5,7 +5,7 @@
 ```bash
 bun dev              # Dev server (localhost:3000)
 bun run build        # Production build
-bun run test         # Run vitest suite (186 tests; run bunx prisma generate first)
+bun run test         # Run vitest suite (211 tests; run bunx prisma generate first)
 npx tsc --noEmit     # Type check
 bunx prisma migrate dev    # Run migrations
 bunx prisma db seed        # Seed filament colors
