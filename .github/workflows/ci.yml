@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    # Never self-hosted: this repo is public, so anyone can open a pull request that runs code here.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The newest Bun, like the Dockerfile's oven/bun:1.
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # Bun doesn't run Prisma's install script, so the type check, a test and the build need this first.
+      - run: bunx prisma generate
+      - run: bunx tsc --noEmit
+      - run: bun run test
+      - run: bun run build
+      # Add "bun run lint" once its 5 errors in existing code are fixed.
