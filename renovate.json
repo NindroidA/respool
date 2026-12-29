@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "mode": "full",
+  "extends": ["github>NindroidA/renovate-config"],
+  "lockFileMaintenance": { "automerge": false },
+  "packageRules": [
+    {
+      "description": "Merged updates go live only with the next hand deploy, so a person merges",
+      "matchPackageNames": ["*"],
+      "automerge": false
+    },
+    {
+      "description": "A new PostgreSQL major can't open the old version's data folder. Move the data first, by hand",
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}

@@ -14,6 +14,15 @@ All notable changes to Respool are documented here.
 
 ---
 
+## [1.2.6] — 2026-12-29
+
+### Added
+- Checks on every pull request and on `main`: type check, tests and build
+- A test that compares `better-auth`'s tables with the Prisma schema. It fails on the kind of update that broke two-factor login on 1.2.3
+- Renovate opens dependency updates. A person merges them, and PostgreSQL majors stay a manual job
+
+---
+
 ## [1.2.5] — 2026-12-27
 
 ### Security
