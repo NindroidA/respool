@@ -33,10 +33,10 @@ Features:
 - Search across name, brand, material, notes
 
 **QR Codes:**
-- Generate a QR code per spool linking to its detail page (e.g., `/spools/{shortId}`)
+- Generate a QR code per spool. It points to `/s/{shortId}`, which opens the spool's detail page. Printed labels depend on this path, so don't change it
 - Short IDs for compact QR codes (8 characters)
 - Printable QR sheet for labeling physical spools
-- QR scan opens spool detail page directly
+- QR scan opens spool detail page directly, or after sign-in when signed out
 
 ---
 
