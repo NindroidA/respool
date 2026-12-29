@@ -2,6 +2,34 @@
 
 All notable changes to Respool are documented here.
 
+## [1.2.5] — 2026-12-27
+
+### Security
+- `better-auth` 1.7.32 (1 critical, 3 high and 3 low advisories)
+
+### Added
+- Two-factor limits, from `better-auth`: 5 wrong codes end the sign-in attempt, and 10 in a row lock two-factor sign-in for 15 minutes. The code page now sends you back to sign in when an attempt ends
+
+### Changed
+- Sign-in limits count attempts per `X-Real-IP`, which nginx sets. Behind Cloudflare, the default header made all visitors share one limit on 1.2.3
+
+### Fixed
+- Two-factor login on 1.2.3, where turning it on or signing in with it failed because the `TwoFactor` table lacked three columns that `better-auth` 1.6.22 needs. The new migration adds them
+
+---
+
+## [1.2.4] — 2026-12-27
+
+### Security
+- `next` 16.3.6 to 16.5.3 (2 critical and 2 high advisories, exact version raised)
+- Lock file updates inside the existing ranges: `cross-spawn` 7.1.1 (critical), `vite` 8.1.7 (critical, tests only), `zod` 4.6.7, `es-toolkit` 1.53.1, `shadcn` 4.24.1, `vitest` 4.1.12, `typescript-eslint` 8.77.0, `ip-address` 10.7.4, `minimatch` 11.0.23, `postcss-selector-parser` 7.1.8, `semver` 6.3.2 / 7.8.6
+- `shadcn` 4.24.1 no longer installs `express`, `hono` or `body-parser`, and uses `@modelcontextprotocol/server` in place of `@modelcontextprotocol/sdk`
+
+### Changed
+- Dockerfile: production dependencies install on Alpine, so the image gets the `sharp` build that matches the runner
+
+---
+
 ## [1.2.3] — 2026-10-07
 
 ### Security

@@ -9,6 +9,12 @@ import { twoFactor } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { Loader2, Shield, KeyRound } from "lucide-react";
 
+// Five wrong codes end the sign-in attempt, so another code can't work
+const SIGN_IN_AGAIN_CODES = [
+  "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE",
+  "INVALID_TWO_FACTOR_COOKIE",
+];
+
 export function TwoFactorVerifyForm() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -66,6 +72,11 @@ export function TwoFactorVerifyForm() {
         }
 
         const { error } = await twoFactor.verifyTotp({ code: totpCode });
+        if (error?.code && SIGN_IN_AGAIN_CODES.includes(error.code)) {
+          toast.error("Too many wrong codes or the sign-in expired. Please sign in again.");
+          router.push("/login");
+          return;
+        }
         if (error) {
           toast.error(error.message || "Invalid code");
           setDigits(["", "", "", "", "", ""]);
@@ -81,6 +92,11 @@ export function TwoFactorVerifyForm() {
         }
 
         const { error } = await twoFactor.verifyBackupCode({ code: code.trim() });
+        if (error?.code && SIGN_IN_AGAIN_CODES.includes(error.code)) {
+          toast.error("Too many wrong codes or the sign-in expired. Please sign in again.");
+          router.push("/login");
+          return;
+        }
         if (error) {
           toast.error(error.message || "Invalid backup code");
           setLoading(false);
