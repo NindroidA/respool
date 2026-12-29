@@ -493,7 +493,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 ### Reverse Proxy
 Designed to sit behind nginx reverse proxy on Prizmo, with Cloudflare DNS and TLS terminated externally.
 
-nginx must set `X-Real-IP` to the visitor's address (`proxy_set_header X-Real-IP $remote_addr;`, with `real_ip_header CF-Connecting-IP;` behind Cloudflare). `better-auth` counts sign-in attempts per `X-Real-IP`. Without that header, all visitors share one limit.
+nginx must set `X-Real-IP` to the visitor's address with `proxy_set_header X-Real-IP $remote_addr;`. Behind Cloudflare it also needs `real_ip_header CF-Connecting-IP;` and one `set_real_ip_from` line for each Cloudflare range. `better-auth` counts sign-in attempts per `X-Real-IP` (per /64 network for IPv6). Without that header, all visitors share one limit.
 
 ---
 
