@@ -29,6 +29,8 @@ describe("proxy", () => {
       httpOnly: true,
       sameSite: "lax",
       secure: true,
+      path: "/",
+      maxAge: 600,
     });
   });
 

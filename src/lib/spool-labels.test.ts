@@ -1,9 +1,19 @@
 import { describe, it, expect } from "vitest";
-import { isShortId, labelPath, shortIdFromPath } from "./spool-labels";
+import { isShortId, labelPath, labelUrl, shortIdFromPath } from "./spool-labels";
 
 describe("labelPath", () => {
   it("keeps the path that printed labels already carry", () => {
     expect(labelPath("k3j9x0ab")).toBe("/s/k3j9x0ab");
+  });
+});
+
+describe("labelUrl", () => {
+  it("points the QR code at a path the proxy recognizes", () => {
+    for (const base of ["https://respool.example", "https://respool.example/"]) {
+      const url = new URL(labelUrl(base, "k3j9x0ab"));
+      expect(url.href).toBe("https://respool.example/s/k3j9x0ab");
+      expect(shortIdFromPath(url.pathname)).toBe("k3j9x0ab");
+    }
   });
 });
 

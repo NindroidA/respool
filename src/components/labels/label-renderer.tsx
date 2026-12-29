@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { labelPath } from "@/lib/spool-labels";
+import { labelUrl } from "@/lib/spool-labels";
 import type {
   LabelTemplate,
   LabelFields,
@@ -26,7 +26,7 @@ export function LabelRenderer({
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const spoolUrl = `${baseUrl}${labelPath(spool.shortId)}`;
+  const spoolUrl = labelUrl(baseUrl, spool.shortId);
 
   useEffect(() => {
     // Draw it larger than it's shown: at label size the squares come out uneven
